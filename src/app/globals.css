@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/* Brand palette refined from the live site (#001763, #074f8e, #0b8ac7, #00ccf1) and the logo. */
+@theme {
+  --color-navy-950: #000c33;
+  --color-navy-900: #001763;
+  --color-navy-800: #052a73;
+  --color-brand-50: #eef7fc;
+  --color-brand-100: #d6ecf8;
+  --color-brand-200: #acd8f0;
+  --color-brand-500: #0b8ac7;
+  --color-brand-600: #0a74ab;
+  --color-brand-700: #074f8e;
+  --color-accent-400: #00ccf1;
+  --color-accent-300: #5fe0f6;
+  --color-ink: #0d1b2e;
+  --color-muted: #52627a;
+  --color-line: #dfe7ef;
+  --color-mist: #f5f8fb;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-card: 0 1px 2px rgb(13 27 46 / 0.04), 0 8px 24px -12px rgb(13 27 46 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(13 27 46 / 0.04), 0 24px 48px -20px rgb(7 79 142 / 0.35);
+}
+
+/* Arabic and Persian: one script font for headings and body; Latin falls back to the brand fonts. */
+html[lang="ar"] {
+  --font-body: var(--font-arabic), var(--font-latin);
+  --font-heading: var(--font-arabic), var(--font-latin-heading);
+}
+html[lang="fa"] {
+  --font-body: var(--font-persian), var(--font-latin);
+  --font-heading: var(--font-persian), var(--font-latin-heading);
+}
+html[lang="en"] {
+  --font-body: var(--font-latin);
+  --font-heading: var(--font-latin-heading);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  @apply bg-white font-sans text-ink antialiased;
+  overflow-x: clip;
+}
+
+/* Arabic script needs more line height and no negative tracking. */
+html[dir="rtl"] body {
+  line-height: 1.8;
+}
+html[dir="rtl"] .tracking-tight,
+html[dir="rtl"] .tracking-tighter {
+  letter-spacing: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand-500;
+  html[dir="rtl"] & {
+    letter-spacing: 0;
+    font-size: 0.875rem;
+  }
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes wave-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-slow-zoom {
+  animation: slow-zoom 24s ease-in-out infinite alternate;
+}
+.animate-wave {
+  animation: wave-drift 18s linear infinite;
+}
+.animate-wave-slow {
+  animation: wave-drift 30s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-zoom,
+  .animate-wave,
+  .animate-wave-slow {
+    animation: none;
+  }
+}
