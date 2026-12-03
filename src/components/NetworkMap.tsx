@@ -18,7 +18,45 @@ const regionColor: Record<RegionKey, string> = {
   farEast: "#0b8ac7",
 };
 
-const labelled = new Set(["Nhava Sheva", "Colombo", "Karachi", "Chittagong", "UAE (all ports)", "Kuwait", "Jeddah", "Djibouti", "Aqaba", "Singapore", "Shanghai", "Jakarta", "Bangkok"]);
+// Label placement per port: [dx, dy, anchor], hand-tuned so neighbouring labels never overlap.
+const labelAt: Record<string, [number, number, "start" | "middle" | "end"]> = {
+  "Nhava Sheva": [11, 4, "start"],
+  Mundra: [-8, -3, "end"],
+  Karachi: [-8, -4, "end"],
+  Chennai: [-8, 4, "end"],
+  Vizag: [8, 4, "start"],
+  Tuticorin: [-8, 13, "end"],
+  Kolkata: [0, -9, "middle"],
+  Cochin: [-8, 4, "end"],
+  Colombo: [8, 6, "start"],
+  Chittagong: [8, 4, "start"],
+  "UAE (all ports)": [0, -10, "middle"],
+  Sohar: [8, 6, "start"],
+  Salalah: [8, 5, "start"],
+  Hamad: [0, 17, "middle"],
+  "Umm Qasr": [-8, -2, "end"],
+  Kuwait: [-8, 10, "end"],
+  Bahrain: [-7, 14, "end"],
+  Dammam: [-8, 1, "end"],
+  Jeddah: [8, 4, "start"],
+  Aqaba: [8, -4, "start"],
+  Djibouti: [-8, 9, "end"],
+  Sokhna: [0, 16, "middle"],
+  "Port Sudan": [-8, 5, "end"],
+  Aden: [8, 7, "start"],
+  Hodeidah: [8, -1, "start"],
+  Shanghai: [-8, 2, "end"],
+  Ningbo: [-8, 11, "end"],
+  Qingdao: [-8, 4, "end"],
+  "Port Klang": [8, -6, "start"],
+  Singapore: [8, 9, "start"],
+  Belawan: [-8, 0, "end"],
+  Jakarta: [-8, 5, "end"],
+  Surabaya: [8, 5, "start"],
+  Haiphong: [8, 4, "start"],
+  "Ho Chi Minh City": [8, 4, "start"],
+  Bangkok: [-8, 4, "end"],
+};
 
 function arc(to: readonly [number, number]) {
   const [x2, y2] = to;
@@ -50,10 +88,8 @@ export function NetworkMap({ label, regionLabels, hubLabel }: { label: string; r
           <motion.path
             d={landPath}
             fill="white"
-            fillOpacity={0.3}
-            stroke="white"
-            strokeOpacity={0.75}
-            strokeWidth={0.8}
+            stroke="#acd8f0"
+            strokeWidth={0.6}
             strokeLinejoin="round"
             initial={{ opacity: 0, scale: 1.04 }}
             animate={seen ? { opacity: 1, scale: 1 } : undefined}
@@ -69,18 +105,32 @@ export function NetworkMap({ label, regionLabels, hubLabel }: { label: string; r
             region.ports.map((port, pi) => {
               if (port.name === "Nhava Sheva") return null;
               const dim = active && active !== region.key;
+              const d = arc(project(port.at));
+              const transition = { pathLength: { duration: 1.4, delay: ri * 0.35 + pi * 0.06, ease: [0.22, 1, 0.36, 1] as const }, opacity: { duration: 0.4, delay: active === null ? ri * 0.35 : 0 } };
               return (
-                <motion.path
-                  key={port.name}
-                  d={arc(project(port.at))}
-                  fill="none"
-                  stroke={regionColor[region.key]}
-                  strokeWidth={active === region.key ? 1.8 : 1.1}
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={seen ? { pathLength: 1, opacity: dim ? 0.12 : 0.7 } : undefined}
-                  transition={{ pathLength: { duration: 1.4, delay: ri * 0.35 + pi * 0.06, ease: [0.22, 1, 0.36, 1] }, opacity: { duration: 0.4, delay: active === null ? ri * 0.35 : 0 } }}
-                />
+                <g key={port.name}>
+                  {/* Navy casing keeps the light route visible where it crosses the white land. */}
+                  <motion.path
+                    d={d}
+                    fill="none"
+                    stroke="#001763"
+                    strokeWidth={active === region.key ? 3.6 : 2.8}
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={seen ? { pathLength: 1, opacity: dim ? 0.08 : 0.45 } : undefined}
+                    transition={transition}
+                  />
+                  <motion.path
+                    d={d}
+                    fill="none"
+                    stroke={regionColor[region.key]}
+                    strokeWidth={active === region.key ? 1.8 : 1.2}
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={seen ? { pathLength: 1, opacity: dim ? 0.12 : 0.9 } : undefined}
+                    transition={transition}
+                  />
+                </g>
               );
             }),
           )}
@@ -88,7 +138,6 @@ export function NetworkMap({ label, regionLabels, hubLabel }: { label: string; r
           {portRegions.map((region, ri) =>
             region.ports.map((port, pi) => {
               const [x, y] = project(port.at);
-              const show = labelled.has(port.name);
               const dim = active && active !== region.key;
               return (
                 <motion.g
@@ -98,14 +147,40 @@ export function NetworkMap({ label, regionLabels, hubLabel }: { label: string; r
                   transition={{ duration: 0.4, delay: active === null ? 0.9 + ri * 0.35 + pi * 0.06 : 0 }}
                   style={{ transformOrigin: `${x}px ${y}px` }}
                 >
-                  <circle cx={x} cy={y} r="3.6" fill={regionColor[region.key]} />
-                  <circle cx={x} cy={y} r="7" fill="none" stroke={regionColor[region.key]} strokeOpacity="0.35" />
-                  {show && (
-                    <text x={x > 880 ? x - 9 : x + 9} y={y + 4} textAnchor={x > 880 ? "end" : "start"} fontSize="13" fill="white" fillOpacity="0.85" fontFamily="var(--font-latin), sans-serif">
-                      {port.name}
-                    </text>
-                  )}
+                  <circle cx={x} cy={y} r="7.5" fill="none" stroke={regionColor[region.key]} strokeOpacity="0.5" />
+                  <circle cx={x} cy={y} r="4" fill={regionColor[region.key]} stroke="#001763" strokeWidth="1.6" />
                 </motion.g>
+              );
+            }),
+          )}
+
+          {/* Labels last, above every route and marker. Dark text with a white halo reads on both land and sea. */}
+          {portRegions.map((region, ri) =>
+            region.ports.map((port, pi) => {
+              const [x, y] = project(port.at);
+              const [dx, dy, anchor] = labelAt[port.name] ?? [8, 4, "start"];
+              const hub = port.name === "Nhava Sheva";
+              const dim = active && active !== region.key;
+              return (
+                <motion.text
+                  key={port.name}
+                  x={x + dx}
+                  y={y + dy}
+                  textAnchor={anchor}
+                  fontSize={hub ? 14 : 11.5}
+                  fontWeight={hub ? 800 : 600}
+                  fill="#001763"
+                  stroke="white"
+                  strokeWidth={3}
+                  strokeLinejoin="round"
+                  paintOrder="stroke"
+                  fontFamily="var(--font-latin), sans-serif"
+                  initial={{ opacity: 0 }}
+                  animate={seen ? { opacity: dim ? 0.25 : 1 } : undefined}
+                  transition={{ duration: 0.4, delay: active === null ? 1.1 + ri * 0.35 + pi * 0.06 : 0 }}
+                >
+                  {port.name}
+                </motion.text>
               );
             }),
           )}

@@ -23,7 +23,7 @@ export default async function ServicesPage({ params }: Props) {
 
   return (
     <>
-      <PageHero locale={locale} title={t.servicesPage.heroTitle} text={t.servicesPage.heroText} image="/images/gallery/gantry-cranes-port.jpg" crumbs={[{ label: t.nav.services }]} homeLabel={t.common.home} breadcrumbLabel={t.common.breadcrumb} />
+      <PageHero locale={locale} title={t.servicesPage.heroTitle} text={t.servicesPage.heroText} image="/images/brand/vessel-aerial.jpg" crumbs={[{ label: t.nav.services }]} homeLabel={t.common.home} breadcrumbLabel={t.common.breadcrumb} />
       <Section>
         <SectionHeading eyebrow={t.servicesSection.eyebrow} title={t.servicesSection.title} description={t.servicesSection.description} />
         <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

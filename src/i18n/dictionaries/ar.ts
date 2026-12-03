@@ -302,6 +302,9 @@ const ar: Dictionary = {
       multimodalTrade: "بضائع بحرية وبرية وسككية وجوية في مركز لوجستي",
       digitalLogistics: "متخصص لوجستي يستخدم أدوات رقمية لإدارة الشحنات",
       warehouseCargo: "كراتين معبّأة جاهزة للشحن في مستودع",
+      brandedContainers: "حاويات شحن تحمل علامة Sky Bliss مع منصات بضائع",
+      brandedMultimodal: "حاوية Sky Bliss تنتقل برًا وبالسكك الحديدية وبحرًا",
+      vesselAerial: "منظر جوي لسفينة حاويات محمّلة في البحر",
     },
   },
   contactPage: {

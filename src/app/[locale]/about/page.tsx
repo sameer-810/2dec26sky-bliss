@@ -30,7 +30,7 @@ export default async function AboutPage({ params }: Props) {
       <Section>
         <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <ImageReveal className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lift">
-            <Image src="/images/gallery/container-loading-terminal.jpg" alt={t.galleryPage.alt.terminalLoading} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            <Image src="/images/brand/branded-multimodal.jpg" alt={t.galleryPage.alt.brandedMultimodal} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </ImageReveal>
           <div>
             <SectionHeading eyebrow={t.intro.eyebrow} title={t.intro.title} />

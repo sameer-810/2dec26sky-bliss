@@ -300,6 +300,9 @@ const en = {
       multimodalTrade: "Sea, road, rail and air cargo at a logistics hub",
       digitalLogistics: "Logistics professional with digital shipment tools",
       warehouseCargo: "Packed cartons ready for shipment in a warehouse",
+      brandedContainers: "Sky Bliss branded shipping containers with cargo pallets",
+      brandedMultimodal: "Sky Bliss container moving by road, rail and sea",
+      vesselAerial: "Aerial view of a loaded container ship at sea",
     },
   },
   contactPage: {

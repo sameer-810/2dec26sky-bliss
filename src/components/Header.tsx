@@ -65,7 +65,7 @@ export function Header({ locale, nav, serviceTitles }: HeaderProps) {
               <Mail className="size-3.5" aria-hidden /> {company.email}
             </a>
           </div>
-          <a href={company.brochure} target="_blank" rel="noopener" className="inline-flex items-center gap-2 font-medium text-accent-300 hover:text-white">
+          <a href={company.brochure} target="_blank" rel="noopener" className="inline-flex items-center gap-2 font-medium text-accent-300 hover:text-white xl:hidden">
             <Download className="size-3.5" aria-hidden /> {nav.brochure}
           </a>
         </div>
@@ -141,6 +141,17 @@ export function Header({ locale, nav, serviceTitles }: HeaderProps) {
           </ul>
 
           <div className="flex items-center gap-2">
+            <a
+              href={company.brochure}
+              target="_blank"
+              rel="noopener"
+              className={`hidden items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors xl:inline-flex ${
+                solid ? "border-brand-500 text-brand-600 hover:bg-brand-50" : "border-accent-400 text-accent-300 hover:bg-white/10"
+              }`}
+            >
+              <Download className="size-4" aria-hidden />
+              {nav.brochure}
+            </a>
             <LanguageSwitcher locale={locale} label={nav.language} tone={solid ? "dark" : "light"} />
             <Link
               href={`${base}/contact#enquiry`}

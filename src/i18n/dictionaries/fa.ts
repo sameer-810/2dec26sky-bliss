@@ -302,6 +302,9 @@ const fa: Dictionary = {
       multimodalTrade: "محموله‌های دریایی، جاده‌ای، ریلی و هوایی در یک مرکز لجستیک",
       digitalLogistics: "کارشناس لجستیک با ابزارهای دیجیتال مدیریت محموله",
       warehouseCargo: "کارتن‌های بسته‌بندی‌شده آماده ارسال در انبار",
+      brandedContainers: "کانتینرهای حمل‌ونقل با نشان Sky Bliss همراه با پالت‌های بار",
+      brandedMultimodal: "کانتینر Sky Bliss در حمل جاده‌ای، ریلی و دریایی",
+      vesselAerial: "نمای هوایی یک کشتی کانتینری پربار در دریا",
     },
   },
   contactPage: {

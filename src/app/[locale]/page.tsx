@@ -21,7 +21,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
-      <Hero locale={locale} t={t.hero} />
+      <Hero locale={locale} t={t.hero} stats={t.stats} />
 
       {/* Introduction */}
       <Section id="intro">
@@ -46,7 +46,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
           <div className="relative">
             <ImageReveal className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-lift sm:aspect-[4/4.2]">
-              <Image src="/images/gallery/gantry-cranes-port.jpg" alt={t.galleryPage.alt.gantryCranes} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <Image src="/images/brand/branded-containers.jpg" alt={t.galleryPage.alt.brandedContainers} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             </ImageReveal>
             <Reveal delay={0.3} className="absolute -bottom-8 start-4 w-56 overflow-hidden rounded-2xl border-4 border-white shadow-lift sm:start-[-2rem] sm:w-64">
               <div className="relative aspect-[4/3]">

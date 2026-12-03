@@ -55,12 +55,12 @@ export const portRegions: { key: RegionKey; ports: { name: string; at: [number, 
     key: "gcc",
     ports: [
       { name: "UAE (all ports)", at: [55.03, 25.0] },
-      { name: "Sohar", at: [56.7, 24.36] },
+      { name: "Sohar", at: [56.63, 24.5] },
       { name: "Salalah", at: [54.0, 16.94] },
       { name: "Hamad", at: [51.6, 25.0] },
       { name: "Umm Qasr", at: [47.94, 30.03] },
       { name: "Kuwait", at: [47.92, 29.35] },
-      { name: "Bahrain", at: [50.6, 26.2] },
+      { name: "Bahrain", at: [50.72, 26.13] },
       { name: "Dammam", at: [50.2, 26.5] },
     ],
   },
@@ -89,7 +89,7 @@ export const portRegions: { key: RegionKey; ports: { name: string; at: [number, 
       { name: "Surabaya", at: [112.73, -7.2] },
       { name: "Haiphong", at: [106.68, 20.86] },
       { name: "Ho Chi Minh City", at: [106.7, 10.77] },
-      { name: "Bangkok", at: [100.5, 13.6] },
+      { name: "Bangkok", at: [100.57, 13.7] },
     ],
   },
 ];
@@ -116,6 +116,9 @@ export type GalleryCategory = "vessels" | "ports" | "containers" | "air" | "proj
 
 /** Existing company website photographs. `key` maps to the alt text in the dictionaries. */
 export const galleryItems: { key: string; src: string; category: GalleryCategory }[] = [
+  { key: "brandedContainers", src: "/images/brand/branded-containers.jpg", category: "containers" },
+  { key: "brandedMultimodal", src: "/images/brand/branded-multimodal.jpg", category: "logistics" },
+  { key: "vesselAerial", src: "/images/brand/vessel-aerial.jpg", category: "vessels" },
   { key: "containerShipCoast", src: "/images/gallery/container-ship-coast.jpg", category: "vessels" },
   { key: "tankerOpenSea", src: "/images/gallery/tanker-vessel-open-sea.jpg", category: "vessels" },
   { key: "gantryCranes", src: "/images/gallery/gantry-cranes-port.jpg", category: "ports" },
