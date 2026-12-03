@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
 import { portRegions, type RegionKey } from "@/content/company";
+import { landPath } from "@/content/world-land";
 
 // Equirectangular projection of the trade area (lon 28°–126°E, lat 12°S–40°N).
 const W = 1000;
@@ -46,6 +47,19 @@ export function NetworkMap({ label, regionLabels, hubLabel }: { label: string; r
             </radialGradient>
           </defs>
           <rect width={W} height={H} fill="url(#dots)" />
+          <motion.path
+            d={landPath}
+            fill="white"
+            fillOpacity={0.3}
+            stroke="white"
+            strokeOpacity={0.75}
+            strokeWidth={0.8}
+            strokeLinejoin="round"
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={seen ? { opacity: 1, scale: 1 } : undefined}
+            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformOrigin: "50% 50%" }}
+          />
           {[0, 10, 20, 30].map((lat) => {
             const y = project([28, lat])[1];
             return <line key={lat} x1="0" x2={W} y1={y} y2={y} stroke="white" strokeOpacity={lat === 0 ? 0.12 : 0.05} strokeDasharray="4 6" />;
@@ -113,13 +127,14 @@ export function NetworkMap({ label, regionLabels, hubLabel }: { label: string; r
               onFocus={() => setActive(region.key)}
               onBlur={() => setActive(null)}
               aria-pressed={active === region.key}
-              className="w-full rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-start transition-colors hover:border-accent-400/50 hover:bg-white/[0.08]"
+              data-tilt
+              className="w-full rounded-2xl border border-white bg-white p-4 text-start shadow-card hover:border-accent-400 aria-pressed:border-accent-400"
             >
-              <span className="flex items-center gap-2.5 font-semibold text-white">
-                <span className="size-2.5 rounded-full" style={{ background: regionColor[region.key] }} aria-hidden />
+              <span className="flex items-center gap-2.5 font-semibold text-ink">
+                <span className="size-2.5 rounded-full ring-2 ring-navy-900/10" style={{ background: regionColor[region.key] }} aria-hidden />
                 {regionLabels[region.key]}
               </span>
-              <span className="mt-2 block text-sm leading-relaxed text-white/60" dir="ltr" style={{ textAlign: "start" }}>
+              <span className="mt-2 block text-sm leading-relaxed text-ink/70 rtl:text-right" dir="ltr">
                 {region.ports.map((p) => p.name).join(" · ")}
               </span>
             </button>

@@ -122,3 +122,62 @@ html[dir="rtl"] .tracking-tighter {
     animation: none;
   }
 }
+
+/* Cards: 3D tilt toward the pointer with a soft moving light (driven by TiltEffects). */
+[data-tilt] {
+  --fx: 0;
+  --fy: 0;
+  position: relative;
+  isolation: isolate;
+  transform: perspective(900px) rotateX(calc(var(--fy) * -7deg)) rotateY(calc(var(--fx) * 7deg));
+  transition:
+    transform 300ms var(--ease-out-soft),
+    translate 500ms var(--ease-out-soft),
+    box-shadow 0.35s,
+    border-color 0.35s;
+  will-change: transform;
+}
+[data-tilt].is-tilting {
+  transition:
+    transform 120ms linear,
+    translate 500ms var(--ease-out-soft),
+    box-shadow 0.35s,
+    border-color 0.35s;
+}
+[data-tilt]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgb(11 138 199 / 0.14), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+[data-tilt].is-tilting::before {
+  opacity: 1;
+}
+
+/* Deck: pinned cards shrink and shade as the next ones slide over them (driven by StackCards). */
+.stack-card {
+  --depth: 0;
+  transform-origin: 50% 0;
+  transform: scale(calc(1 - var(--depth) * 0.05));
+}
+.stack-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--color-navy-950);
+  opacity: calc(var(--depth) * 0.07);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tilt],
+  .stack-card {
+    transform: none !important;
+  }
+}

@@ -6,6 +6,7 @@ import { Gallery } from "@/components/Gallery";
 import { Hero } from "@/components/Hero";
 import { CountUp, ImageReveal, Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { NetworkMap } from "@/components/NetworkMap";
+import { StackCards } from "@/components/StackCards";
 import { CtaBanner, Section, SectionHeading, ServiceCard } from "@/components/sections";
 import { company, serviceSlugs, stats } from "@/content/company";
 import { isLocale } from "@/i18n/config";
@@ -104,12 +105,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {t.why.items.map((item, i) => {
             const Icon = whyIcons[i % whyIcons.length];
             return (
-              <StaggerItem key={item.title} className="group rounded-2xl border border-line p-7 transition-all duration-500 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
+              <StaggerItem key={item.title} className="h-full">
+                <div data-tilt className="group h-full rounded-2xl border border-line bg-white p-7 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
                 <span className="inline-flex size-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition-colors duration-500 group-hover:bg-brand-500 group-hover:text-white">
                   <Icon className="size-6" aria-hidden />
                 </span>
                 <h3 className="mt-5 font-display text-lg font-bold text-navy-900">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+                </div>
               </StaggerItem>
             );
           })}
@@ -132,7 +135,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Section>
         <SectionHeading eyebrow={t.visionMission.eyebrow} title={`${t.visionMission.visionTitle} · ${t.visionMission.missionTitle}`} align="center" />
         <Stagger className="mt-14 grid gap-6 lg:grid-cols-3">
-          <StaggerItem className="rounded-3xl bg-navy-900 p-8 text-white lg:p-10">
+          <StaggerItem className="h-full">
+          <div data-tilt className="h-full rounded-3xl bg-navy-900 p-8 text-white lg:p-10">
             <Eye className="size-9 text-accent-400" aria-hidden />
             <h3 className="mt-6 font-display text-2xl font-bold">{t.visionMission.visionTitle}</h3>
             <p className="mt-3 text-white/75">{t.visionMission.visionLead}</p>
@@ -144,13 +148,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 </li>
               ))}
             </ul>
+          </div>
           </StaggerItem>
-          <StaggerItem className="rounded-3xl border border-line bg-mist p-8 lg:p-10">
+          <StaggerItem className="h-full">
+          <div data-tilt className="h-full rounded-3xl border border-line bg-mist p-8 lg:p-10">
             <Target className="size-9 text-brand-500" aria-hidden />
             <h3 className="mt-6 font-display text-2xl font-bold text-navy-900">{t.visionMission.missionTitle}</h3>
             <p className="mt-3 leading-relaxed text-muted">{t.visionMission.missionLead}</p>
+          </div>
           </StaggerItem>
-          <StaggerItem className="rounded-3xl border border-line bg-mist p-8 lg:p-10">
+          <StaggerItem className="h-full">
+          <div data-tilt className="h-full rounded-3xl border border-line bg-mist p-8 lg:p-10">
             <TrendingUp className="size-9 text-brand-500" aria-hidden />
             <p className="mt-6 font-semibold text-navy-900">{t.visionMission.growthLead}</p>
             <ul className="mt-5 space-y-3">
@@ -161,26 +169,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 </li>
               ))}
             </ul>
+          </div>
           </StaggerItem>
         </Stagger>
       </Section>
 
       {/* We make the difference */}
-      <section className="relative isolate overflow-hidden py-20 text-white lg:py-28">
+      <section className="relative isolate overflow-clip py-20 text-white lg:py-28">
         <Image src="/images/gallery/multimodal-trade.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950/95 via-navy-900/85 to-navy-900/50 rtl:bg-gradient-to-l" />
-        <div className="container-page grid gap-12 lg:grid-cols-2">
-          <SectionHeading eyebrow={t.difference.eyebrow} title={t.difference.title} tone="dark" />
-          <Stagger className="grid gap-4">
-            {t.difference.items.map((item, i) => (
-              <StaggerItem key={item} className="flex items-start gap-5 rounded-2xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur-sm">
-                <span className="font-display text-2xl font-extrabold text-accent-400" dir="ltr">
-                  0{i + 1}
-                </span>
-                <p className="pt-1 text-white/85">{item}</p>
-              </StaggerItem>
-            ))}
-          </Stagger>
+        <div className="container-page grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <SectionHeading eyebrow={t.difference.eyebrow} title={t.difference.title} tone="dark" />
+          </div>
+          <StackCards items={t.difference.items} />
         </div>
       </section>
 

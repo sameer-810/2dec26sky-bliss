@@ -149,9 +149,11 @@ export default async function AboutPage({ params }: Props) {
         <SectionHeading eyebrow={t.why.eyebrow} title={t.why.title} description={t.why.description} align="center" />
         <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {t.why.items.map((item) => (
-            <StaggerItem key={item.title} className="rounded-2xl border border-line p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift">
-              <h3 className="font-display text-lg font-bold text-navy-900">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+            <StaggerItem key={item.title} className="h-full">
+              <div data-tilt className="h-full rounded-2xl border border-line bg-white p-7 hover:-translate-y-1 hover:shadow-lift">
+                <h3 className="font-display text-lg font-bold text-navy-900">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+              </div>
             </StaggerItem>
           ))}
         </Stagger>

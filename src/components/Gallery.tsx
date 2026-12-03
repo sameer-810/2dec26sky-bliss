@@ -79,6 +79,7 @@ export function Gallery({ t, limit }: { t: Dictionary["galleryPage"]; limit?: nu
                 type="button"
                 onClick={() => setIndex(i)}
                 aria-label={`${t.openImage}: ${alt(item.key)}`}
+                data-tilt
                 className="group relative block h-full min-h-64 w-full overflow-hidden rounded-2xl bg-navy-900"
               >
                 <Image src={item.src} alt={alt(item.key)} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-110" />

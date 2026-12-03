@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { company, serviceImage, type ServiceSlug } from "@/content/company";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { Reveal } from "./motion";
+import { Reveal, RiseText } from "./motion";
 
 export function SectionHeading({ eyebrow, title, description, align = "start", tone = "light" }: { eyebrow?: string; title: string; description?: string; align?: "start" | "center"; tone?: "light" | "dark" }) {
   return (
@@ -16,7 +16,9 @@ export function SectionHeading({ eyebrow, title, description, align = "start", t
           {eyebrow}
         </p>
       )}
-      <h2 className={`mt-4 font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-[2.75rem] ${tone === "dark" ? "text-white" : "text-navy-900"}`}>{title}</h2>
+      <h2 className={`mt-4 font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-[2.75rem] ${tone === "dark" ? "text-white" : "text-navy-900"}`}>
+        <RiseText text={title} />
+      </h2>
       {description && <p className={`mt-5 text-lg leading-relaxed ${tone === "dark" ? "text-white/70" : "text-muted"}`}>{description}</p>}
     </Reveal>
   );
@@ -61,6 +63,7 @@ export function ServiceCard({ locale, slug, title, text, cta }: { locale: Locale
   return (
     <Link
       href={`/${locale}/services/${slug}`}
+      data-tilt
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-all duration-500 ease-out-soft hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-lift"
     >
       <div className="relative aspect-[3/2] overflow-hidden">
