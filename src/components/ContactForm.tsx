@@ -2,7 +2,7 @@
 
 import { AlertCircle, Loader2, Send } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { subjects, validateEnquiry, type EnquiryField, type ErrorCode } from "@/lib/contact-schema";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
@@ -84,10 +84,10 @@ export function ContactForm({ locale, t, subjectLabels, contactLine }: Props) {
       )}
       <AnimatePresence>
         {errors[name] && (
-          <motion.p id={`f-${name}-error`} initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600" role="alert">
+          <m.p id={`f-${name}-error`} initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600" role="alert">
             <AlertCircle className="size-3.5 shrink-0" aria-hidden />
             {isolateNumbers(t.errors[errors[name] as ErrorCode])}
-          </motion.p>
+          </m.p>
         )}
       </AnimatePresence>
     </div>
@@ -106,10 +106,10 @@ export function ContactForm({ locale, t, subjectLabels, contactLine }: Props) {
     <div className="relative">
       <AnimatePresence mode="wait">
         {status === "success" ? (
-          <motion.div key="success" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }} className="flex flex-col items-center py-16 text-center" role="status">
+          <m.div key="success" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }} className="flex flex-col items-center py-16 text-center" role="status">
             <svg viewBox="0 0 52 52" className="size-20" aria-hidden>
-              <motion.circle cx="26" cy="26" r="24" fill="none" stroke="#0b8ac7" strokeWidth="2.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6 }} />
-              <motion.path d="M15 27 l7 7 l15 -15" fill="none" stroke="#0b8ac7" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4, delay: 0.5 }} />
+              <m.circle cx="26" cy="26" r="24" fill="none" stroke="#0b8ac7" strokeWidth="2.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6 }} />
+              <m.path d="M15 27 l7 7 l15 -15" fill="none" stroke="#0b8ac7" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4, delay: 0.5 }} />
             </svg>
             <h3 className="mt-6 font-display text-2xl font-bold text-navy-900">{t.successTitle}</h3>
             <p className="mt-2 text-muted">{t.successText}</p>
@@ -123,9 +123,9 @@ export function ContactForm({ locale, t, subjectLabels, contactLine }: Props) {
             >
               {t.sendAnother}
             </button>
-          </motion.div>
+          </m.div>
         ) : (
-          <motion.form key="form" ref={formRef} noValidate onSubmit={onSubmit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid gap-5 sm:grid-cols-2">
+          <m.form key="form" ref={formRef} noValidate onSubmit={onSubmit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid gap-5 sm:grid-cols-2">
             {field("firstName", t.firstName, <input type="text" dir="auto" autoComplete="given-name" required maxLength={60} {...aria("firstName")} />, { required: true })}
             {field("lastName", t.lastName, <input type="text" dir="auto" autoComplete="family-name" required maxLength={60} {...aria("lastName")} />, { required: true })}
             {field("email", t.email, <input type="email" autoComplete="email" required maxLength={120} dir="ltr" {...aria("email")} />, { required: true })}
@@ -176,7 +176,7 @@ export function ContactForm({ locale, t, subjectLabels, contactLine }: Props) {
 
             <AnimatePresence>
               {status === "error" && (
-                <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="sm:col-span-2" role="alert">
+                <m.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="sm:col-span-2" role="alert">
                   <div className="flex gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
                     <AlertCircle className="mt-0.5 size-5 shrink-0" aria-hidden />
                     <div>
@@ -185,12 +185,12 @@ export function ContactForm({ locale, t, subjectLabels, contactLine }: Props) {
                       <div className="mt-2">{contactLine}</div>
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
 
             <div className="sm:col-span-2">
-              <motion.button
+              <m.button
                 type="submit"
                 disabled={status === "sending"}
                 whileTap={{ scale: 0.98 }}
@@ -198,9 +198,9 @@ export function ContactForm({ locale, t, subjectLabels, contactLine }: Props) {
               >
                 {status === "sending" ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Send className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100" aria-hidden />}
                 <span aria-live="polite">{status === "sending" ? t.sending : t.submit}</span>
-              </motion.button>
+              </m.button>
             </div>
-          </motion.form>
+          </m.form>
         )}
       </AnimatePresence>
     </div>

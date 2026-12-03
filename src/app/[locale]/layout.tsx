@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { MotionProvider, TiltEffects } from "@/components/motion";
+import { CursorEffects, MotionProvider, TiltEffects } from "@/components/motion";
 import { serviceSlugs } from "@/content/company";
 import { isLocale, localeMeta, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -45,6 +45,8 @@ export default async function LocaleLayout({ children, params }: Props) {
         </a>
         <MotionProvider>
           <TiltEffects />
+          <CursorEffects />
+          <div className="scroll-progress" aria-hidden />
           <Header locale={locale} nav={dict.nav} serviceTitles={serviceTitles} />
           <main id="main">{children}</main>
           <Footer locale={locale} dict={dict} />

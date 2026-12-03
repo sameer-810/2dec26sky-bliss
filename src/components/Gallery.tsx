@@ -3,7 +3,7 @@
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, LayoutGroup, motion } from "motion/react";
+import { AnimatePresence, LayoutGroup, m } from "motion/react";
 import { galleryItems, type GalleryCategory } from "@/content/company";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
@@ -55,7 +55,7 @@ export function Gallery({ t, limit }: { t: Dictionary["galleryPage"]; limit?: nu
                 onClick={() => setFilter(f)}
                 className={`relative rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${filter === f ? "text-white" : "text-muted hover:text-ink"}`}
               >
-                {filter === f && <motion.span layoutId="gallery-filter" className="absolute inset-0 -z-0 rounded-full bg-navy-900" transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} />}
+                {filter === f && <m.span layoutId="gallery-filter" className="absolute inset-0 -z-0 rounded-full bg-navy-900" transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} />}
                 <span className="relative">{t.filters[f]}</span>
               </button>
             ))}
@@ -63,10 +63,10 @@ export function Gallery({ t, limit }: { t: Dictionary["galleryPage"]; limit?: nu
         </div>
       )}
 
-      <motion.ul layout className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <m.ul layout className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {items.map((item, i) => (
-            <motion.li
+            <m.li
               key={item.src}
               layout
               initial={{ opacity: 0, scale: 0.95 }}
@@ -80,9 +80,9 @@ export function Gallery({ t, limit }: { t: Dictionary["galleryPage"]; limit?: nu
                 onClick={() => setIndex(i)}
                 aria-label={`${t.openImage}: ${alt(item.key)}`}
                 data-tilt
-                className="group relative block h-full min-h-64 w-full overflow-hidden rounded-2xl bg-navy-900"
+                className="group relative block h-full min-h-64 w-full overflow-clip rounded-2xl bg-navy-900"
               >
-                <Image src={item.src} alt={alt(item.key)} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-110" />
+                <Image src={item.src} alt={alt(item.key)} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="scroll-zoom object-cover transition-transform duration-700 ease-out-soft group-hover:scale-110" />
                 <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/10 to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
                 <span className="absolute inset-x-0 bottom-0 flex translate-y-2 items-end justify-between gap-3 p-5 text-start opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
                   <span>
@@ -92,10 +92,10 @@ export function Gallery({ t, limit }: { t: Dictionary["galleryPage"]; limit?: nu
                   <Maximize2 className="size-5 shrink-0 text-white" aria-hidden />
                 </span>
               </button>
-            </motion.li>
+            </m.li>
           ))}
         </AnimatePresence>
-      </motion.ul>
+      </m.ul>
 
       <dialog
         ref={dialogRef}
@@ -109,7 +109,7 @@ export function Gallery({ t, limit }: { t: Dictionary["galleryPage"]; limit?: nu
           <div className="pointer-events-none flex h-full flex-col items-center justify-center p-4 sm:p-10">
             <div className="pointer-events-auto relative w-full max-w-5xl">
               <AnimatePresence mode="popLayout" initial={false} custom={direction}>
-                <motion.figure
+                <m.figure
                   key={current.src}
                   custom={direction}
                   initial={{ opacity: 0, x: direction * 60 }}
@@ -124,7 +124,7 @@ export function Gallery({ t, limit }: { t: Dictionary["galleryPage"]; limit?: nu
                     <span>{alt(current.key)}</span>
                     <span className="shrink-0 tabular-nums text-white/60">{t.counter.replace("{current}", String(index + 1)).replace("{total}", String(items.length))}</span>
                   </figcaption>
-                </motion.figure>
+                </m.figure>
               </AnimatePresence>
             </div>
             <div className="pointer-events-auto absolute end-4 top-4 sm:end-8 sm:top-8">

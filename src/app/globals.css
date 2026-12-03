@@ -245,3 +245,115 @@ html[dir="rtl"] .tracking-tighter {
     animation: none;
   }
 }
+
+/* Scroll effects: CSS scroll-driven animations, no JavaScript. Browsers without support simply skip them. */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 60;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-brand-500), var(--color-accent-400));
+    transform-origin: 0 50%;
+    animation: scroll-grow linear both;
+    animation-timeline: scroll(root);
+    pointer-events: none;
+  }
+  [dir="rtl"] .scroll-progress {
+    transform-origin: 100% 50%;
+  }
+  .scroll-zoom {
+    animation: scroll-zoom linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+@keyframes scroll-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes scroll-zoom {
+  from {
+    transform: scale(1.18);
+    filter: saturate(0.6) brightness(0.85);
+  }
+  to {
+    transform: scale(1);
+    filter: none;
+  }
+}
+
+/* Cursor follower (CursorEffects): mouse only, shown once the mouse moves. */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  pointer-events: none;
+  border-radius: 9999px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cursor-on .cursor-dot,
+.cursor-on .cursor-ring {
+  opacity: 1;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--color-accent-400);
+}
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1.5px solid var(--color-accent-400);
+  box-shadow: 0 0 18px rgb(0 204 241 / 0.35);
+}
+.cursor-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(0 204 241 / 0.12);
+  scale: 0;
+  transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cursor-ring {
+  transition:
+    opacity 0.3s,
+    width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.15s;
+}
+.cursor-ring.is-hover {
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+}
+.cursor-ring.is-hover::after {
+  scale: 1;
+}
+.cursor-dot.is-hover {
+  opacity: 0;
+}
+.cursor-ring.is-down {
+  scale: 0.8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-zoom {
+    animation: none;
+  }
+}

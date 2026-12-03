@@ -1,13 +1,22 @@
 "use client";
 
-import { animate, MotionConfig, motion, useInView, useReducedMotion, useScroll, useTransform, type HTMLMotionProps } from "motion/react";
+import { LazyMotion, MotionConfig, m, useInView, useReducedMotion, useScroll, useTransform, type HTMLMotionProps } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-/** Respects the visitor's reduced-motion setting for every motion component below. */
+const loadFeatures = () => import("./motion-features").then((mod) => mod.default);
+
+/**
+ * Loads the animation engine after first paint (`m` components stay tiny) and respects
+ * the visitor's reduced-motion setting for every motion component below.
+ */
 export function MotionProvider({ children }: { children: ReactNode }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return (
+    <LazyMotion features={loadFeatures} strict>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LazyMotion>
+  );
 }
 
 type RevealProps = HTMLMotionProps<"div"> & { delay?: number; y?: number };
@@ -15,7 +24,7 @@ type RevealProps = HTMLMotionProps<"div"> & { delay?: number; y?: number };
 /** Fades and lifts its children into view once, when scrolled to. */
 export function Reveal({ delay = 0, y = 24, children, ...rest }: RevealProps) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
@@ -23,7 +32,7 @@ export function Reveal({ delay = 0, y = 24, children, ...rest }: RevealProps) {
       {...rest}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -35,17 +44,17 @@ const staggerChild = {
 
 export function Stagger({ children, ...rest }: HTMLMotionProps<"div">) {
   return (
-    <motion.div variants={staggerParent} initial="hidden" whileInView="show" viewport={{ once: true, margin: "0px 0px -10% 0px" }} {...rest}>
+    <m.div variants={staggerParent} initial="hidden" whileInView="show" viewport={{ once: true, margin: "0px 0px -10% 0px" }} {...rest}>
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
 export function StaggerItem({ children, ...rest }: HTMLMotionProps<"div">) {
   return (
-    <motion.div variants={staggerChild} {...rest}>
+    <m.div variants={staggerChild} {...rest}>
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -55,7 +64,7 @@ export function ImageReveal({ children, className }: { children: ReactNode; clas
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
   return (
-    <motion.div
+    <m.div
       ref={ref}
       className={className}
       initial={{ clipPath: "inset(0 0 100% 0)" }}
@@ -63,10 +72,10 @@ export function ImageReveal({ children, className }: { children: ReactNode; clas
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
       transition={{ duration: 0.9, ease }}
     >
-      <motion.div style={{ y }} className="absolute inset-x-0 -inset-y-[8%]">
+      <m.div style={{ y }} className="absolute inset-x-0 -inset-y-[8%]">
         {children}
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }
 
@@ -77,18 +86,18 @@ const wordChild = { hidden: { y: "110%" }, show: { y: "0%", transition: { durati
 export function RiseText({ text }: { text: string }) {
   const words = text.split(" ");
   return (
-    <motion.span variants={wordParent} initial="hidden" whileInView="show" viewport={{ once: true, margin: "0px 0px -10% 0px" }}>
+    <m.span variants={wordParent} initial="hidden" whileInView="show" viewport={{ once: true, margin: "0px 0px -10% 0px" }}>
       {words.map((word, i) => (
         <span key={i}>
           <span className="inline-block overflow-hidden pb-[0.12em] align-bottom">
-            <motion.span variants={wordChild} className="inline-block">
+            <m.span variants={wordChild} className="inline-block">
               {word}
-            </motion.span>
+            </m.span>
           </span>
           {i < words.length - 1 && " "}
         </span>
       ))}
-    </motion.span>
+    </m.span>
   );
 }
 
@@ -140,6 +149,58 @@ export function TiltEffects() {
   return null;
 }
 
+/**
+ * A dot that tracks the mouse and a ring that trails it, growing over links and buttons.
+ * Mouse only; the native cursor stays. The frame loop runs only until the ring catches up.
+ */
+export function CursorEffects() {
+  const dot = useRef<HTMLDivElement>(null);
+  const ring = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const d = dot.current;
+    const r = ring.current;
+    if (!d || !r || !window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let x = 0, y = 0, rx = 0, ry = 0, frame = 0;
+    const tick = () => {
+      rx += (x - rx) * 0.2;
+      ry += (y - ry) * 0.2;
+      r.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      frame = Math.abs(x - rx) + Math.abs(y - ry) > 0.3 ? requestAnimationFrame(tick) : 0;
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      x = e.clientX;
+      y = e.clientY;
+      d.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      const hover = !!(e.target as Element | null)?.closest?.("a, button, [role=button], input, textarea, select, label, [data-tilt]");
+      r.classList.toggle("is-hover", hover);
+      d.classList.toggle("is-hover", hover);
+      document.documentElement.classList.add("cursor-on");
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const onDown = () => r.classList.add("is-down");
+    const onUp = () => r.classList.remove("is-down");
+    const onLeave = () => document.documentElement.classList.remove("cursor-on");
+    document.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("pointerup", onUp);
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("pointerup", onUp);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
+  return (
+    <>
+      <div ref={ring} className="cursor-ring" aria-hidden />
+      <div ref={dot} className="cursor-dot" aria-hidden />
+    </>
+  );
+}
+
 /** Counts from 0 to `value` when scrolled into view. Renders the final value for reduced motion and no-JS. */
 export function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -149,8 +210,14 @@ export function CountUp({ value, suffix = "" }: { value: number; suffix?: string
 
   useEffect(() => {
     if (!inView || reduce) return;
-    const controls = animate(0, value, { duration: 1.6, ease, onUpdate: (v) => setShown(Math.round(v)) });
-    return () => controls.stop();
+    // Plain frame loop with an ease-out curve: keeps the animation engine out of the first download.
+    const start = performance.now();
+    let frame = requestAnimationFrame(function step(now) {
+      const t = Math.min(1, (now - start) / 1600);
+      setShown(Math.round(value * (1 - Math.pow(1 - t, 4))));
+      if (t < 1) frame = requestAnimationFrame(step);
+    });
+    return () => cancelAnimationFrame(frame);
   }, [inView, reduce, value]);
 
   return (

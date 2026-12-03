@@ -64,10 +64,10 @@ export function ServiceCard({ locale, slug, title, text, cta }: { locale: Locale
     <Link
       href={`/${locale}/services/${slug}`}
       data-tilt
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-all duration-500 ease-out-soft hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-lift"
+      className="group flex h-full flex-col overflow-clip rounded-2xl border border-line bg-white shadow-card transition-all duration-500 ease-out-soft hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-lift"
     >
-      <div className="relative aspect-[3/2] overflow-hidden">
-        <Image src={serviceImage(slug)} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105" />
+      <div className="relative aspect-[3/2] overflow-clip">
+        <Image src={serviceImage(slug)} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="scroll-zoom object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-950/50 to-transparent" />
       </div>
       <div className="flex flex-1 flex-col p-6">

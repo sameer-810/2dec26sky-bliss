@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { company, serviceSlugs, type ServiceSlug } from "@/content/company";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
@@ -98,7 +98,7 @@ export function Header({ locale, nav, serviceTitles }: HeaderProps) {
                   >
                     {link.label}
                     {isActive(link.href) && (
-                      <motion.span layoutId="nav-underline" className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-accent-400" transition={{ duration: 0.35 }} />
+                      <m.span layoutId="nav-underline" className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-accent-400" transition={{ duration: 0.35 }} />
                     )}
                   </Link>
                   {link.children && (
@@ -116,7 +116,7 @@ export function Header({ locale, nav, serviceTitles }: HeaderProps) {
                 {link.children && (
                   <AnimatePresence>
                     {servicesOpen && (
-                      <motion.div
+                      <m.div
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 8 }}
@@ -132,7 +132,7 @@ export function Header({ locale, nav, serviceTitles }: HeaderProps) {
                             </li>
                           ))}
                         </ul>
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
                 )}
@@ -175,7 +175,7 @@ export function Header({ locale, nav, serviceTitles }: HeaderProps) {
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
+          <m.div
             id="mobile-menu"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -185,7 +185,7 @@ export function Header({ locale, nav, serviceTitles }: HeaderProps) {
           >
             <ul className="container-page divide-y divide-line py-4">
               {links.map((link, i) => (
-                <motion.li key={link.href} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * i + 0.1, duration: 0.3 }}>
+                <m.li key={link.href} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * i + 0.1, duration: 0.3 }}>
                   <Link href={link.href} aria-current={isActive(link.href) ? "page" : undefined} className="block py-4 font-display text-xl font-semibold text-ink aria-[current=page]:text-brand-600">
                     {link.label}
                   </Link>
@@ -200,7 +200,7 @@ export function Header({ locale, nav, serviceTitles }: HeaderProps) {
                       ))}
                     </ul>
                   )}
-                </motion.li>
+                </m.li>
               ))}
             </ul>
             <div className="container-page grid gap-3 pb-10">
@@ -216,7 +216,7 @@ export function Header({ locale, nav, serviceTitles }: HeaderProps) {
                 </a>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

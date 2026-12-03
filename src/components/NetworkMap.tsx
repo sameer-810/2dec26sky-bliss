@@ -1,9 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useInView } from "motion/react";
+import { m, useInView } from "motion/react";
 import { portRegions, type RegionKey } from "@/content/company";
-import { landPath } from "@/content/world-land";
 
 // Equirectangular projection of the trade area (lon 28°–126°E, lat 12°S–40°N).
 const W = 1000;
@@ -85,12 +84,10 @@ export function NetworkMap({ label, regionLabels, hubLabel }: { label: string; r
             </radialGradient>
           </defs>
           <rect width={W} height={H} fill="url(#dots)" />
-          <motion.path
-            d={landPath}
-            fill="white"
-            stroke="#acd8f0"
-            strokeWidth={0.6}
-            strokeLinejoin="round"
+          <m.image
+            href="/images/world-land.svg"
+            width={W}
+            height={H}
             initial={{ opacity: 0, scale: 1.04 }}
             animate={seen ? { opacity: 1, scale: 1 } : undefined}
             transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
@@ -110,7 +107,7 @@ export function NetworkMap({ label, regionLabels, hubLabel }: { label: string; r
               return (
                 <g key={port.name}>
                   {/* Navy casing keeps the light route visible where it crosses the white land. */}
-                  <motion.path
+                  <m.path
                     d={d}
                     fill="none"
                     stroke="#001763"
@@ -120,7 +117,7 @@ export function NetworkMap({ label, regionLabels, hubLabel }: { label: string; r
                     animate={seen ? { pathLength: 1, opacity: dim ? 0.08 : 0.45 } : undefined}
                     transition={transition}
                   />
-                  <motion.path
+                  <m.path
                     d={d}
                     fill="none"
                     stroke={regionColor[region.key]}
@@ -140,7 +137,7 @@ export function NetworkMap({ label, regionLabels, hubLabel }: { label: string; r
               const [x, y] = project(port.at);
               const dim = active && active !== region.key;
               return (
-                <motion.g
+                <m.g
                   key={port.name}
                   initial={{ opacity: 0, scale: 0 }}
                   animate={seen ? { opacity: dim ? 0.3 : 1, scale: 1 } : undefined}
@@ -149,7 +146,7 @@ export function NetworkMap({ label, regionLabels, hubLabel }: { label: string; r
                 >
                   <circle cx={x} cy={y} r="7.5" fill="none" stroke={regionColor[region.key]} strokeOpacity="0.5" />
                   <circle cx={x} cy={y} r="4" fill={regionColor[region.key]} stroke="#001763" strokeWidth="1.6" />
-                </motion.g>
+                </m.g>
               );
             }),
           )}
@@ -162,7 +159,7 @@ export function NetworkMap({ label, regionLabels, hubLabel }: { label: string; r
               const hub = port.name === "Nhava Sheva";
               const dim = active && active !== region.key;
               return (
-                <motion.text
+                <m.text
                   key={port.name}
                   x={x + dx}
                   y={y + dy}
@@ -180,13 +177,13 @@ export function NetworkMap({ label, regionLabels, hubLabel }: { label: string; r
                   transition={{ duration: 0.4, delay: active === null ? 1.1 + ri * 0.35 + pi * 0.06 : 0 }}
                 >
                   {port.name}
-                </motion.text>
+                </m.text>
               );
             }),
           )}
 
           <circle cx={HUB[0]} cy={HUB[1]} r="38" fill="url(#hubGlow)" />
-          <motion.circle cx={HUB[0]} cy={HUB[1]} r="9" fill="none" stroke="#00ccf1" strokeWidth="1.5" animate={{ r: [9, 22], opacity: [0.9, 0] }} transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }} />
+          <m.circle cx={HUB[0]} cy={HUB[1]} r="9" fill="none" stroke="#00ccf1" strokeWidth="1.5" animate={{ r: [9, 22], opacity: [0.9, 0] }} transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }} />
           <circle cx={HUB[0]} cy={HUB[1]} r="6.5" fill="white" stroke="#00ccf1" strokeWidth="3" />
         </svg>
         <p className="absolute bottom-4 start-5 rounded-full bg-navy-950/70 px-3 py-1 text-xs font-semibold text-accent-300 backdrop-blur">{hubLabel}</p>

@@ -4,7 +4,7 @@ import { Check, Globe } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { LOCALE_COOKIE, localeMeta, locales, switchLocalePath, type Locale } from "@/i18n/config";
 
 function rememberLocale(locale: Locale) {
@@ -45,7 +45,7 @@ export function LanguageSwitcher({ locale, label, tone = "light" }: { locale: Lo
       </button>
       <AnimatePresence>
         {open && (
-          <motion.ul
+          <m.ul
             initial={{ opacity: 0, y: -6, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
@@ -70,7 +70,7 @@ export function LanguageSwitcher({ locale, label, tone = "light" }: { locale: Lo
                 </Link>
               </li>
             ))}
-          </motion.ul>
+          </m.ul>
         )}
       </AnimatePresence>
     </div>

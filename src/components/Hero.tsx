@@ -4,7 +4,7 @@ import { Anchor, ArrowRight, ChevronDown, Globe2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, type PointerEvent } from "react";
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { m, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { portRegions } from "@/content/company";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
@@ -38,8 +38,8 @@ export function Hero({ locale, t, stats }: HeroProps) {
   // Scroll: image and content drift apart as the hero leaves.
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "-12%"]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
   // Pointer: layers shift by depth, giving the photo a gentle 3D feel.
   const px = useMotionValue(0);
@@ -62,19 +62,19 @@ export function Hero({ locale, t, stats }: HeroProps) {
 
   return (
     <section ref={ref} onPointerMove={onPointerMove} className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-navy-950 text-white">
-      <motion.div style={{ y: imageY }} className="absolute inset-0 -z-30">
-        <motion.div style={{ x: bgX, y: bgY }} className="absolute -inset-8">
+      <m.div style={{ y: imageY }} className="absolute inset-0 -z-30">
+        <m.div style={{ x: bgX, y: bgY }} className="absolute -inset-8">
           <div className="animate-slow-zoom absolute inset-0">
             <Image src="/images/gallery/tanker-leaving-port.jpg" alt="" fill priority sizes="100vw" className="object-cover object-center" />
           </div>
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
       <div aria-hidden className="absolute inset-0 -z-20 bg-gradient-to-r from-navy-950/95 via-navy-900/75 to-navy-900/30 rtl:bg-gradient-to-l" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-20 h-1/2 bg-gradient-to-t from-navy-950/80 to-transparent" />
       <div aria-hidden className="hero-light-sweep absolute inset-0 -z-10" />
 
       {/* Trade lanes with moving vessels (decorative). */}
-      <motion.svg
+      <m.svg
         aria-hidden
         viewBox="0 0 900 800"
         preserveAspectRatio="xMaxYMid slice"
@@ -95,7 +95,7 @@ export function Hero({ locale, t, stats }: HeroProps) {
         </defs>
         {lanes.map((lane, i) => (
           <g key={lane.d}>
-            <motion.path
+            <m.path
               d={lane.d}
               fill="none"
               stroke="url(#lane)"
@@ -116,7 +116,7 @@ export function Hero({ locale, t, stats }: HeroProps) {
         {/* Port beacons where the lanes arrive. */}
         {lanes.map(({ end: [cx, cy] }, i) => (
           <g key={cx + cy}>
-            <motion.circle
+            <m.circle
               cx={cx}
               cy={cy}
               r="5"
@@ -126,38 +126,38 @@ export function Hero({ locale, t, stats }: HeroProps) {
               animate={reduce ? undefined : { r: [5, 20], opacity: [0.9, 0] }}
               transition={{ duration: 2.6, repeat: Infinity, delay: 2 + i * 0.6, ease: "easeOut" }}
             />
-            <motion.circle cx={cx} cy={cy} r="4.5" fill="#00ccf1" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 2 + i * 0.25 }} style={{ transformOrigin: `${cx}px ${cy}px` }} />
+            <m.circle cx={cx} cy={cy} r="4.5" fill="#00ccf1" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 2 + i * 0.25 }} style={{ transformOrigin: `${cx}px ${cy}px` }} />
           </g>
         ))}
-      </motion.svg>
+      </m.svg>
 
-      <motion.div style={{ y: contentY, opacity: contentOpacity }} className="container-page grid items-center gap-12 pb-40 pt-36 lg:grid-cols-[1fr_auto] lg:pt-44">
+      <m.div style={{ y: contentY, opacity: contentOpacity }} className="container-page grid items-center gap-12 pb-40 pt-36 lg:grid-cols-[1fr_auto] lg:pt-44">
         <div>
-          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease, delay: 0.1 }} className="eyebrow text-accent-300">
-            <motion.span className="h-px bg-accent-400" aria-hidden initial={{ width: 0 }} animate={{ width: 32 }} transition={{ duration: 0.8, ease, delay: 0.2 }} />
+          <m.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease, delay: 0.1 }} className="eyebrow text-accent-300">
+            <m.span className="h-px bg-accent-400" aria-hidden initial={{ width: 0 }} animate={{ width: 32 }} transition={{ duration: 0.8, ease, delay: 0.2 }} />
             {t.eyebrow}
-          </motion.p>
+          </m.p>
 
           <h1 className="mt-6 max-w-4xl font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl rtl:leading-[1.35]">
             {lines.map((line, i) => (
               <span key={line} className="block overflow-hidden pb-1">
-                <motion.span
+                <m.span
                   className={`block ${i === 1 ? "hero-shine bg-gradient-to-r from-accent-300 via-white to-accent-300 bg-clip-text text-transparent rtl:bg-gradient-to-l" : ""}`}
                   initial={{ y: "105%", rotate: 2 }}
                   animate={{ y: "0%", rotate: 0 }}
                   transition={{ duration: 0.9, ease, delay: 0.25 + i * 0.15 }}
                 >
                   {line}
-                </motion.span>
+                </m.span>
               </span>
             ))}
           </h1>
 
-          <motion.p initial={{ opacity: 0, y: 16, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.8, ease, delay: 0.65 }} className="mt-6 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl">
+          <m.p initial={{ opacity: 0, y: 16, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.8, ease, delay: 0.65 }} className="mt-6 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl">
             {t.description}
-          </motion.p>
+          </m.p>
 
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.8 }} className="mt-10 flex flex-wrap gap-4">
+          <m.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.8 }} className="mt-10 flex flex-wrap gap-4">
             <Link
               href={`/${locale}/contact#enquiry`}
               className="hero-cta group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-brand-500 px-7 py-4 font-semibold text-white shadow-lg shadow-brand-500/30 transition-all hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-brand-500/50"
@@ -171,7 +171,7 @@ export function Hero({ locale, t, stats }: HeroProps) {
             >
               {t.secondaryCta}
             </Link>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Floating glass figures (verified company numbers). */}
@@ -180,8 +180,8 @@ export function Hero({ locale, t, stats }: HeroProps) {
             { value: 65, suffix: "+", label: stats.ports, Icon: Anchor, delay: 1.0, float: 0 },
             { value: 22, suffix: "", label: stats.countries, Icon: Globe2, delay: 1.2, float: 1.4 },
           ].map(({ value, suffix, label, Icon, delay, float }) => (
-            <motion.div key={label} initial={{ opacity: 0, x: 40, scale: 0.95 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: 0.9, ease, delay }}>
-              <motion.div
+            <m.div key={label} initial={{ opacity: 0, x: 40, scale: 0.95 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: 0.9, ease, delay }}>
+              <m.div
                 animate={reduce ? undefined : { y: [0, -10, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: float }}
                 className="flex w-64 items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-5 shadow-2xl shadow-navy-950/40 backdrop-blur-md"
@@ -195,14 +195,14 @@ export function Hero({ locale, t, stats }: HeroProps) {
                   </span>
                   <span className="mt-1.5 block text-sm leading-snug text-white/70">{label}</span>
                 </span>
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
           ))}
         </div>
-      </motion.div>
+      </m.div>
 
       {/* Port ticker */}
-      <motion.div
+      <m.div
         aria-hidden
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -218,7 +218,7 @@ export function Hero({ locale, t, stats }: HeroProps) {
             </span>
           ))}
         </div>
-      </motion.div>
+      </m.div>
 
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-20 overflow-hidden sm:h-28">
         <WaveLayer className="animate-wave-slow" opacity={0.08} />
@@ -228,7 +228,7 @@ export function Hero({ locale, t, stats }: HeroProps) {
         </svg>
       </div>
 
-      <motion.a
+      <m.a
         href="#intro"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -236,10 +236,10 @@ export function Hero({ locale, t, stats }: HeroProps) {
         className="absolute bottom-12 start-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs text-white/70 hover:text-white sm:flex rtl:translate-x-1/2"
       >
         {t.scroll}
-        <motion.span animate={{ y: [0, 6, 0] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}>
+        <m.span animate={{ y: [0, 6, 0] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}>
           <ChevronDown className="size-5" aria-hidden />
-        </motion.span>
-      </motion.a>
+        </m.span>
+      </m.a>
     </section>
   );
 }

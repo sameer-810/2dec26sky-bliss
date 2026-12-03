@@ -27,5 +27,6 @@ for (const poly of polys) for (const ring of poly) {
   if (pts.length > 2) d += "M" + pts.join("L") + "Z";
 }
 const out = process.argv[3];
-fs.writeFileSync(out, `// Generated from Natural Earth land (world-atlas 50m, public domain) for the NetworkMap projection.\nexport const landPath =\n  "${d}";\n`);
+fs.writeFileSync(out, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="#fff" stroke="#acd8f0" stroke-width=".6" stroke-linejoin="round"/></svg>
+`);
 console.log("chars", d.length);
